@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB All Game by Vamzy & BigBoss</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: -15%;
+  background: url("https://i.imgur.com/OFKbn5g.jpg") center/cover no-repeat;
+  filter: blur(7px);
+  transform: scale(1.15);
+  transition: transform 0.1s linear;
+  z-index: -2;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: -1;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 22px;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  background: url("https://i.imgur.com/OFKbn5g.jpg") center/cover no-repeat;
+  border: 3px solid rgba(255,255,255,0.55);
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+
+.bio {
+  font-size: 14px;
+  opacity: 0.95;
+  margin-bottom: 22px;
+}
+
+a.link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.25s ease;
+}
+
+a.link:hover {
+  transform: translateY(-2px) scale(1.03);
+  opacity: 0.95;
+}
+
+.whatsapp {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+}
+
+footer {
+  margin-top: 18px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+<div class="overlay"></div>
+
+<div class="card">
+  <div class="avatar"></div>
+  <h1>🎮 JB All Game</h1>
+  <p class="bio">By Vamzy & BigBoss • JB • Mabar • Trusted</p>
+
+  <!-- PALING ATAS: GRUP WHATSAPP -->
+  <a class="link whatsapp" 
+     href="https://chat.whatsapp.com/JmdA9ipoRwE3uOuw20Hxjp" 
+     target="_blank">
+     👥 Grup WhatsApp JB
+  </a>
+
+  <!-- CHAT BIG BOSS -->
+  <a class="link whatsapp" 
+     href="https://wa.me/6289524730384" 
+     target="_blank">
+     📱 Chat Big Boss
+  </a>
+
+  <!-- CHAT VAMZY -->
+  <a class="link whatsapp" 
+     href="https://wa.me/6282353409252" 
+     target="_blank">
+     📞 Chat Vamzy
+  </a>
+
+  <footer>© 2025 JB All Game by Vamzy & BigBoss</footer>
+</div>
+
+<script>
+const bg = document.getElementById("bg");
+
+document.addEventListener("mousemove", (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 30;
+  const y = (e.clientY / window.innerHeight - 0.5) * 30;
+  bg.style.transform = `scale(1.15) translate(${x}px, ${y}px)`;
+});
+
+if (window.DeviceOrientationEvent) {
+  window.addEventListener("deviceorientation", (e) => {
+    if (e.gamma === null || e.beta === null) return;
+    const x = Math.max(-20, Math.min(20, e.gamma));
+    const y = Math.max(-20, Math.min(20, e.beta));
+    bg.style.transform = `scale(1.15) translate(${x}px, ${y}px)`;
+  });
+}
+</script>
+
+</body>
+</html>
